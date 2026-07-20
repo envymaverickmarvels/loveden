@@ -1,5 +1,5 @@
-import { useTodos } from '@/store/todo-store';
-import { CheckX } from 'lucide-react';
+import { useTodoStore } from '@/store/todo-store';
+import { X } from 'lucide-react';
 import { Trash2 } from 'lucide-react';
 import { Edit } from 'lucide-react';
 import { ChevronRight } from 'lucide-react';
@@ -18,7 +18,7 @@ export default function EditTodoModal({
   onClose,
   todoId
 }: EditTodoModalProps) {
-  const { updateTodo } = useTodos();
+  const { updateTodo } = useTodoStore();
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [priority, setPriority] = useState<'low' | 'medium' | 'high'>('medium');

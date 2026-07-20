@@ -1,3 +1,7 @@
+'use client';
+
+'use client';
+
 import { useAuthStore } from "@/store/auth-store";
 import { useRouter } from "next/navigation";
 import { useState } from "react";

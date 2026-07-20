@@ -1,6 +1,5 @@
-import { useTodos } from '@/store/todo-store';
+import { useTodoStore } from '@/store/todo-store';
 import { useUIStore } from '@/store/ui-store';
-import { CheckX } from 'lucide-react';
 import { ChevronRight } from 'lucide-react';
 import { Trash2 } from 'lucide-react';
 import { Edit } from 'lucide-react';
@@ -16,7 +15,7 @@ interface TodoItemProps {
 }
 
 export default function TodoItem({ todo, isSelected, onSelect }: TodoItemProps) {
-  const { toggleTodoStatus, updateTodo, deleteTodo } = useTodos();
+  const { toggleTodoStatus, updateTodo, deleteTodo } = useTodoStore();
   const { openEditTodoModal } = useUIStore();
 
   const handleToggleStatus = async () => {

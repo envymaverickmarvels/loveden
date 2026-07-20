@@ -132,9 +132,14 @@ export default function TodoList() {
       {/* Subtask Manager (when a todo is selected and has subtasks) */}
       {selectedTodo && selectedTodo.subtasks && selectedTodo.subtasks.length > 0 && (
         <SubtaskManager
-          todo={selectedTodo}
-          isOpen={true}
-          onClose={() => selectTodo(null)}
+          todoId={selectedTodo._id || selectedTodo.id}
+          subtasks={selectedTodo.subtasks}
+          onSubtasksChange={(updatedSubtasks) => {
+            const { updateTodo } = useTodoStore();
+            updateTodo(selectedTodo._id || selectedTodo.id, {
+              subtasks: updatedSubtasks
+            });
+          }}
         />
       )}
     </div>
